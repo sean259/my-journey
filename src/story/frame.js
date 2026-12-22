@@ -36,6 +36,7 @@ export function createFrameLoop({ renderer, camera, post, view, adapt, tl, st, c
     wind.value = t;
     const stage = stageAt(tl.time());
     out.up.set(0, 1, 0);
+    Sound.scene(stage);
     Sound.rain(stage === 'room' || stage === 'end');
     Sound.hum(stage === 'room' && S.monitor > 0.5);
     if (stage !== 'street') Sound.engine(0, 0);

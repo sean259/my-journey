@@ -35,6 +35,7 @@ The **Quick view** button (also on the intro screen) opens every chapter on one 
 | How each 3D world is built | `src/three/world/` |
 | Sean's look and walk | `src/three/sean.js` |
 | Sounds | `src/audio/sound.js` |
+| Background music (tune, tempo, volume, layers per scene) | `src/audio/music.js` |
 
 ### Adding a project
 
@@ -49,6 +50,7 @@ src/
   config.js             pacing knobs and environment flags
   utils.js              tiny DOM/math helpers
   audio/sound.js        synthesized sound effects
+  audio/music.js        the background music loop
   story/
     state.js            values the timeline animates (S), loaded worlds (W)
     timeline.js         the master GSAP timeline

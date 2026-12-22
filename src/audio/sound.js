@@ -2,10 +2,12 @@
    SOUND — synthesized with Web Audio, no audio files
    ========================================================== */
 
+import { createMusic } from './music.js';
+
 const VOLUME = 2.8;   // overall loudness; a limiter keeps loud moments from distorting
 
 export const Sound = (() => {
-  let ctx = null, engOsc, engGain, engLevel = -1, engRate = -1, master, humGain, rainGain, noiseBuf, on = false, humWanted = false, rainWanted = true, lastStep = 0;
+  let ctx = null, engOsc, engGain, engLevel = -1, engRate = -1, master, humGain, rainGain, noiseBuf, on = false, humWanted = false, rainWanted = true, lastStep = 0, music = null, scene = 'room', sleep = 0;
   function init() {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -32,11 +34,13 @@ export const Sound = (() => {
     const ef = ctx.createBiquadFilter(); ef.type = 'lowpass'; ef.frequency.value = 280;
     engGain = ctx.createGain(); engGain.gain.value = 0;
     engOsc.connect(ef).connect(engGain).connect(master); engOsc.start();
+    music = createMusic(ctx, master, noiseBuf); music.scene(scene);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });   // quiet in a background tab
   }
   function setEnabled(v) {
-    on = v;
+    on = v; clearTimeout(sleep);
     if (v) { init(); if (!ctx) { on = false; return; } ctx.resume(); master.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.3); }
-    else if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+    else if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, 0.08); sleep = setTimeout(() => ctx.suspend(), 600); }
   }
   function tone(freq, dur = 0.08, type = 'square', vol = 0.05, slideTo) {
     if (!on || !ctx) return;
@@ -58,6 +62,7 @@ export const Sound = (() => {
   const level = (node, want, v) => { if (node) node.gain.setTargetAtTime(want ? v : 0, ctx.currentTime, 0.3); };
   return {
     setEnabled, get on() { return on; },
+    scene(name) { scene = name; music?.scene(name); },
     hum(v) { if (v !== humWanted) { humWanted = v; level(humGain, v, 0.04); } },
     rain(v) { if (v !== rainWanted) { rainWanted = v; level(rainGain, v, 0.03); } },
     engine(level, rate) {
