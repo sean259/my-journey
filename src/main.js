@@ -26,6 +26,7 @@ import { createFrameLoop } from './story/frame.js';
 import { initHud } from './ui/hud.js';
 import { initGate, startLoadingCounter, gateNote } from './ui/gate.js';
 import { initQuickView } from './ui/quickview.js';
+import { initMailLinks } from './ui/mail.js';
 import { initPointer } from './ui/pointer.js';
 
 document.documentElement.classList.remove('no-js');
@@ -36,6 +37,7 @@ window.scrollTo(0, 0);
 
 function start() {
   const quick = initQuickView();                 // works even if WebGL doesn't
+  initMailLinks();   // after the quick view has copied the links
   const lenis = createLenis();
   quick.setLenis(lenis);
 
