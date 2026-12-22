@@ -16,7 +16,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const tmp = new THREE.Vector3(), tmpLook = new THREE.Vector3(), tmpA = new THREE.Vector3();
 let P_CLASS = null;                          // door → seat, built once the classroom exists
 
-export function updateClassroom(out, { now, camera, baseFov }) {
+export function updateClassroom(out, { now, t, camera, baseFov }) {
   const H = W.classroom, sean = W.seanClass, [SX, SZ] = H.SEAT, mobi = isMobile();
   P_CLASS ||= classPath(H.SEAT);
 
@@ -59,6 +59,8 @@ export function updateClassroom(out, { now, camera, baseFov }) {
   H.laptop.position.set(lerp(from.x, SX + 0.56, lm), lerp(from.y, 0.76, lm) + Math.sin(Math.PI * lm) * 0.3, lerp(from.z, SZ, lm));
   H.laptop.rotation.set(0, lerp(0.5, 0, lm), lerp(-Math.PI / 2, 0, lm));
   H.lid.rotation.z = -1.85 * lo;
+
+  H.dust.position.set(Math.sin(t * 0.11) * 0.4, Math.sin(t * 0.17) * 0.15, Math.cos(t * 0.13) * 0.3);
 
   // ---- camera: a shot per action, blended by the story ----
   const shot = (px, py, pz, lx, ly, lz) => [V(px, py, pz), V(lx, ly, lz)];

@@ -14,8 +14,8 @@ import { JX0, JX1, JX2, LANE, SEAT_X, SEAT_Y, SEAT_Z, FLOOR, P_EXIT, P_BOARD, P_
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const C = (h) => new THREE.Color(h);
 const SKY = {
-  dawn: { top: C('#2d3368'), mid: C('#f2a07e'), bottom: C('#ffd9a6'), fog: C('#f2b48e'), sun: C('#ffb27a'), hemi: C('#ffd9b8') },
-  day: { top: C('#3d84d6'), mid: C('#9fd0f5'), bottom: C('#e8f5ff'), fog: C('#cfe6f7'), sun: C('#fff2df'), hemi: C('#e6f2ff') }
+  dawn: { top: C('#1f2a66'), mid: C('#d9694f'), bottom: C('#ffb070'), fog: C('#f2b48e'), sun: C('#ffb27a'), hemi: C('#ffd9b8'), cloud: C('#f08a72') },
+  day: { top: C('#1762c4'), mid: C('#5fb0f0'), bottom: C('#e8f5ff'), fog: C('#cfe6f7'), sun: C('#fff2df'), hemi: C('#e6f2ff'), cloud: C('#ffffff') }
 };
 const WHITE = C('#ffffff');
 const tmp = new THREE.Vector3(), tmpLook = new THREE.Vector3();
@@ -80,11 +80,20 @@ export function updateStreet(out, { now, t, camera }) {
   const c3 = shot(jx + 0.8 + Math.sin(t * 0.4) * 0.15, 2.35 + Math.sin(t * 0.9) * 0.03, 13.8 * k, jx - 0.4, 2.3, 2.0);   // riding along
   const c4 = shot(jx - 2.2, 2.0, 13 * k, jx - 2.9, 1.45, 2.4);                           // getting off
   const c5 = shot(sx + 1.6, 1.85, 8.6 * k, sx + (mob ? 0.4 : 2.6), mob ? 1.7 : 1.6, -1);   // walking to campus
+  // the ride cuts between angles in the gaps between schools (metres along the road)
+  const span = (a, b, c, d) => smooth(clamp((jx - a) / (b - a))) * (1 - smooth(clamp((jx - c) / (d - c))));
+  const riding = S.ride > 0 && S.alight === 0 ? 1 : 0;
+  const front = shot(jx + 11.5, 1.5 + Math.sin(t * 1.1) * 0.04, LANE + 6.2 * k, jx + 0.6, 1.95, LANE - 0.6);              // low, ahead of the jeepney
+  const close = shot(jx - 1.66, 1.72 + Math.sin(t * 1.3) * 0.015, LANE + 3.1 * k, jx - 1.05, 1.86, LANE - 0.6);           // Sean by the window
+  const high = shot(jx - 9, 7.2, 17.5 * k, jx + 4, 1.6, 0.5);                                                           // over the rooftops
   const hero = shot(sx - 2, 1.4, 8.4, sx + 0.2, 3.2, -3);
-  tmp.copy(c0[0]); tmpLook.copy(c0[1]);
+  const sky0 = shot(-3, 6.4, 21 * k, -1, 14.5, -14);                                       // the title: dawn sky, then crane down
+  tmp.copy(sky0[0]); tmpLook.copy(sky0[1]);
+  blend(c0, smooth(S.intro));
   blend(c1, smooth(clamp((S.exit - 0.55) / 0.45)));
   blend(c2, smooth(clamp(S.board / 0.3)));
   blend(c3, smooth(clamp(S.ride / 0.08)));
+  blend(front, riding * span(44, 53, 62, 71)); blend(close, riding * span(90, 98, 108, 117)); blend(high, riding * span(140, 149, 158, 168));
   blend(c4, smooth(clamp(S.alight / 0.3)));
   blend(c5, smooth(clamp(S.walk2 / 0.3)));
   blend(hero, smooth(clamp((S.walk2 - 0.75) / 0.25)));
@@ -98,14 +107,16 @@ export function updateStreet(out, { now, t, camera }) {
 
   // ---- time of day: dawn at home → bright morning at CIT-U ----
   const day = smooth(clamp(S.board * 0.15 + S.ride * 0.85 + S.alight * 0.1));
-  const fx = out.pos.x;
+  const fx = (out.pos.x + out.look.x) / 2;
   const u = street.sky.material.uniforms;
   u.top.value.copy(SKY.dawn.top).lerp(SKY.day.top, day); u.mid.value.copy(SKY.dawn.mid).lerp(SKY.day.mid, day); u.bottom.value.copy(SKY.dawn.bottom).lerp(SKY.day.bottom, day);
   street.fog.color.copy(SKY.dawn.fog).lerp(SKY.day.fog, day);
-  street.sun.color.copy(SKY.dawn.sun).lerp(SKY.day.sun, day); street.sun.intensity = lerp(0.9, 1.45, day);
-  street.hemi.color.copy(SKY.dawn.hemi).lerp(SKY.day.hemi, day); street.hemi.intensity = lerp(0.5, 0.65, day);
+  street.sun.color.copy(SKY.dawn.sun).lerp(SKY.day.sun, day); street.sun.intensity = lerp(1.25, 2.0, day);
+  street.hemi.color.copy(SKY.dawn.hemi).lerp(SKY.day.hemi, day); street.hemi.intensity = lerp(0.55, 0.7, day);
   street.sun.position.set(fx + lerp(30, 18, day), lerp(16, 40, day), 28); street.sun.target.position.set(fx, 0, 0);
-  street.sunDisc.position.set(fx + 70, lerp(12, 70, day), -170);
+  street.sunDisc.position.set(fx + 62, lerp(44, 110, day), -170);
+  street.sky.position.x = fx; u.time.value = t;
+  u.cloud.value.copy(SKY.dawn.cloud).lerp(SKY.day.cloud, day); u.sunCol.value.copy(street.sun.color); u.sunDir.value.set(62, lerp(44, 110, day), -170);
   street.sunDisc.material.color.copy(SKY.dawn.sun).lerp(WHITE, day);
 
   // ---- ambient life: swaying trees, waving flag, clouds, birds ----
@@ -113,7 +124,17 @@ export function updateStreet(out, { now, t, camera }) {
   const fp = street.flagGeo.attributes.position;
   for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) + 1.2; fp.setZ(i, Math.sin(x * 2.6 - t * 4) * 0.12 * (x / 2.4)); }
   fp.needsUpdate = true; street.flagGeo.computeVertexNormals();
-  street.clouds.position.x = (t * 0.8) % 60 - 30;
+  street.people.forEach((p) => {                                  // back and forth along a 14 m stretch
+    const q = (t * p.v / 14 + p.x) % 2, back = q > 1, d = back ? 2 - q : q;
+    p.g.position.x = p.x + (d - 0.5) * 14; p.g.rotation.y = back ? Math.PI : 0; p.step(t * p.v * 4.4);
+  });
+  const lf = street.leaves.geometry.attributes.position;
+  for (let i = 0; i < lf.count; i++) {
+    lf.setY(i, (lf.getY(i) - dtJ * (0.35 + (i % 5) * 0.08) + 8) % 8);
+    lf.setX(i, lf.getX(i) - dtJ * (0.7 + Math.sin(t + i) * 0.5));
+    const x = lf.getX(i), lo = out.pos.x - 22; lf.setX(i, lo + ((((x - lo) % 44) + 44) % 44));
+  }
+  lf.needsUpdate = true;
   street.birds.forEach((b) => { const x = fx - 40 + ((t * 3.5 + b.off * 9) % 90); b.g.position.set(x, b.y + Math.sin(t + b.off) * 1.2, b.z); const fl = Math.sin(t * 9 + b.off) * 0.6; b.lp.rotation.z = fl; b.rp.rotation.z = -fl; });
 
   // speech bubbles follow his head (uses the camera from the previous frame, as before)

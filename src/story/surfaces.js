@@ -23,7 +23,7 @@ export function setupCards() {
     const words = (c.dataset.title || c.dataset.kicker).replace(/-/g, '‑').split(' ');   // non-breaking hyphens
     const last = words.pop();
     const n = pad(i + 3);
-    bar.innerHTML = '<div><span class="rail-k">CHAPTER ' + n + '</span><h2 class="rail-t">' + (words.length ? words.join(' ') + ' ' : '') + '<em>' + last + '</em></h2></div>' +
+    bar.innerHTML = '<div><span class="rail-k">Chapter ' + n + '</span><h2 class="rail-t">' + (words.length ? words.join(' ') + ' ' : '') + '<em>' + last + '</em></h2></div>' +
       '<span class="rail-n" aria-hidden="true">' + n + '</span><span class="rail-track" aria-hidden="true"><i></i></span>';
 
     c.dataset.surf = SURF_OF[c.id] || 'window';

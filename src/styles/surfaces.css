@@ -62,7 +62,6 @@ body.surf-on .win[data-surf="phone"] .phone::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(125deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 72%, rgba(255,255,255,.12) 100%);
 }
-body.surf-on .win[data-surf="phone"] .apps li { transition: transform .4s var(--ease); }
 
 
 /* phone home screen (matches the 3D phone's wallpaper) */
@@ -93,7 +92,6 @@ body.surf-on .win[data-surf="phone"] .apps li { transition: transform .4s var(--
    CHAPTER STYLES THAT MATCH THEIR OBJECTS (desktop surfaces)
    ========================================================== */
 .id-foot, .nb-note { display: none; }
-:root { --hand: 'Caveat', 'Segoe Print', cursive; }
 
 /* ID — a proper premium badge */
 body.surf-on .win[data-surf="id"] .win-bar { background: radial-gradient(120% 140% at 0% 0%, #a3283a 0%, #6e1420 60%, #4d0e18 100%); position: relative; }
@@ -104,14 +102,14 @@ body.surf-on .win[data-surf="id"] .win-bar::after {
 body.surf-on .win[data-surf="id"] .portrait img { border-radius: 10px; box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(138,28,43,.25); }
 body.surf-on .win[data-surf="id"] .id-foot {
   display: flex; align-items: center; gap: 14px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(23,21,28,.18);
-  font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: #8a8295;
+  font-family: var(--sans); font-size: 13px; letter-spacing: .01em; color: #655c72;
 }
 .id-bars { width: 120px; height: 26px; background: repeating-linear-gradient(90deg, #17151c 0 2px, transparent 2px 4px, #17151c 4px 5px, transparent 5px 8px, #17151c 8px 11px, transparent 11px 13px); }
-.id-foot b { margin-left: auto; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: 0; color: var(--maroon); }
+.id-foot b { margin-left: auto; font-family: var(--display);  font-weight: 800; font-size: 22px; color: var(--maroon); }
 
 /* notebook — ink, tape and margin notes */
 body.surf-on .win[data-surf="book"] .rail-k { font-family: var(--hand); font-size: 24px; letter-spacing: 0; color: #2b4a8f; }
-body.surf-on .win[data-surf="book"] .rail-t { font-family: var(--serif); color: #1c2a55; }
+body.surf-on .win[data-surf="book"] .rail-t { font-family: var(--display); color: #1c2a55; }
 body.surf-on .win[data-surf="book"] .rail-t em { color: var(--maroon); }
 body.surf-on .win[data-surf="book"] .preview { overflow: visible; background: transparent; }
 body.surf-on .win[data-surf="book"] .preview img { border-radius: 4px; animation: none; box-shadow: 0 8px 16px -8px rgba(0,0,0,.4); }
@@ -157,13 +155,19 @@ body.surf-on .win[data-surf="laptop"] .stack-grid li { flex-direction: column; a
 body.surf-on .win[data-surf="laptop"] .stack-grid img { width: 46px; height: 46px; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 8px 18px -8px rgba(0,0,0,.35); }
 
 /* window — a daydream written on the glass */
-body.surf-on .win[data-surf="window"] { background: linear-gradient(180deg, rgba(255,236,214,.35), rgba(214,232,255,.3)); }
+body.surf-on .win[data-surf="window"] { background: linear-gradient(180deg, rgba(30,58,110,.62), rgba(30,58,110,.5)); }
 body.surf-on .win[data-surf="window"] .rail-t { font-family: var(--hand); font-weight: 700; font-size: 58px; color: #fff; text-shadow: 0 2px 14px rgba(40,30,80,.35); }
 body.surf-on .win[data-surf="window"] .rail-t em { color: #ffe2b0; }
 body.surf-on .win[data-surf="window"] .rail-k, body.surf-on .win[data-surf="window"] .label { color: rgba(255,255,255,.85); }
 body.surf-on .win[data-surf="window"] .section-note { color: #fff; text-shadow: 0 2px 12px rgba(40,30,80,.4); }
-body.surf-on .win[data-surf="window"] .hobby-grid li { border-radius: 30px; background: rgba(255,255,255,.5); border-color: rgba(255,255,255,.65); animation: drift-y 6s ease-in-out infinite; }
+body.surf-on .win[data-surf="window"] .hobby-grid li { border-radius: 30px; background: rgba(255,253,248,.93); border-color: #fff; animation: drift-y 6s ease-in-out infinite; }
 body.surf-on .win[data-surf="window"] .hobby-grid li:nth-child(2n) { animation-delay: -2s; }
 body.surf-on .win[data-surf="window"] .hobby-grid li:nth-child(3n) { animation-delay: -4s; }
 body.surf-on .win[data-surf="window"] .hobby-grid b { font-family: var(--hand); font-weight: 700; font-size: 34px; }
 @keyframes drift-y { 50% { transform: translateY(-6px); } }
+
+/* laptop: the two rows fill the app window */
+body.surf-on .win[data-surf="laptop"] .win-body { display: flex; flex-direction: column; }
+body.surf-on .win[data-surf="laptop"] .stack-grid { flex: 1; gap: 14px; }
+body.surf-on .win[data-surf="laptop"] .stack-grid li { justify-content: center; font-size: 18px; box-shadow: 0 1px 0 rgba(23,21,28,.08); }
+body.surf-on .win[data-surf="laptop"] .stack-grid img { width: 64px; height: 64px; padding: 11px; }

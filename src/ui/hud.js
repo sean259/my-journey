@@ -1,5 +1,5 @@
 /* ==========================================================
-   HUD — chapter label, progress %, chapter nav, and sound cues
+   HUD — chapter label, the route-map chapter nav (← → keys work too), and sound cues
    fired as the timeline plays forward.
    ========================================================== */
 import { $, $$, pad } from '../utils.js';
@@ -8,27 +8,36 @@ import { Sound } from '../audio/sound.js';
 export function initHud({ tl, cards, rest, cardInAt, capAt, scrollToTime }) {
   const L = tl.labels;
   const chapters = [
-    { t: 0, n: '00', name: 'THE ROOM', nav: 'The room' },
-    { t: L.boot, n: '01', name: 'BOOT SEQUENCE', nav: 'Boot' },
-    { t: L.street, n: '02', name: 'THE JOURNEY', nav: 'The journey' },
+    { t: 0, n: '00', name: 'The room', nav: 'The room' },
+    { t: L.boot, n: '01', name: 'Boot sequence', nav: 'Boot' },
+    { t: L.street, n: '02', name: 'The journey', nav: 'The journey' },
     ...cards.map((c, i) => ({
       t: L[`card${i}`], n: pad(i + 3),
       name: c.dataset.kicker,
-      nav: c.dataset.kicker.split(' · ')[0].toLowerCase().replace(/^\w/, (m) => m.toUpperCase()),
+      nav: c.dataset.kicker.replace(' · ', ': '),
       jump: rest[i].rest
     })),
-    { t: L.off, n: pad(cards.length + 3), name: 'POWER OFF', nav: 'Power off', jump: L.lampOff + 1.5 }
+    { t: L.off, n: pad(cards.length + 3), name: 'Power off', nav: 'Power off', jump: L.lampOff + 1.5 }
   ];
 
-  const nav = $('#chapters');
+  const go = (c) => scrollToTime(c.jump != null ? c.jump : c.t + 0.5, 3);
+  const nav = $('#chapters'), jeep = $('#route-jeep'), routeFill = $('.route i', nav);
   chapters.forEach((c) => {
     const b = document.createElement('button');
     b.innerHTML = `<span>${c.nav}</span>`;
     b.setAttribute('aria-label', `Go to ${c.nav}`);
-    b.addEventListener('click', () => scrollToTime(c.jump != null ? c.jump : c.t + 0.5, 3));
+    b.addEventListener('click', () => go(c));
     nav.appendChild(b);
   });
   const navBtns = $$('button', nav);
+
+  // ← → hop between chapters
+  addEventListener('keydown', (e) => {
+    if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || $('#gate') || $('#quick').open) return;
+    e.preventDefault();
+    const next = chapters[Math.max(0, chapIdx) + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (next) go(next);
+  });
 
   // [timeline time, sound] — played once each time the playhead crosses it going forward
   const cues = [
@@ -50,20 +59,26 @@ export function initHud({ tl, cards, rest, cardInAt, capAt, scrollToTime }) {
     [L.lampOff, () => Sound.click()]
   ];
 
-  const chapterEl = $('#chapter'), progressEl = $('#progress'), barEl = $('#progress-bar i');
+  const chapterEl = $('#chapter'), progressEl = $('#progress');
+  const jeepLeft = parseFloat(getComputedStyle(jeep).left) || 0;
   let chapIdx = -1, lastT = 0;
   tl.eventCallback('onUpdate', () => {
     const t = tl.time();
     if (t > lastT) for (const [ct, fn] of cues) if (lastT < ct && t >= ct) fn();
     lastT = t;
-    progressEl.textContent = `${pad(Math.round(tl.progress() * 100), 3)}%`;
-    barEl.style.transform = `scaleX(${tl.progress()})`;
     let i = 0;
     for (let k = 0; k < chapters.length; k++) if (t >= chapters[k].t - 0.001) i = k;
+    // the little jeepney drives from stop to stop
+    const end = i < chapters.length - 1 ? chapters[i + 1].t : tl.duration(), last = chapters.length - 1;
+    const at = Math.min(1, (i + (i < last ? (t - chapters[i].t) / (end - chapters[i].t) : 0)) / last);
+    const a = navBtns[0].offsetLeft + navBtns[0].offsetWidth / 2, b = navBtns[last].offsetLeft + navBtns[last].offsetWidth / 2;
+    jeep.style.transform = `translateX(${a + (b - a) * at - jeep.clientWidth / 2 - jeepLeft}px)`;
+    routeFill.style.transform = `scaleX(${at})`;
     if (i !== chapIdx) {
       chapIdx = i;
-      chapterEl.textContent = `CH.${chapters[i].n} — ${chapters[i].name}`;
-      navBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+      chapterEl.textContent = chapters[i].name;
+      progressEl.textContent = `, chapter ${i + 1} of ${chapters.length}`;
+      navBtns.forEach((b, k) => { b.classList.toggle('done', k <= i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     }
   });
 }

@@ -5,6 +5,7 @@
 // Every value the scroll timeline animates (mostly 0 → 1). The frame loop reads these.
 export const S = {
   room: 0, lamp: 0, monitor: 0, boot: 0, screenOff: 0, pull: 0,               // the room
+  intro: 0,                                                                   // title: sky → house
   exit: 0, jeepIn: 0, board: 0, ride: 0, alight: 0, walk2: 0, enter: 0,       // the commute
   corrWalk: 0, corrDoor: 0,                                                   // the corridor
   walkIn: 0, sitDown: 0, idL: 0, nbk: 0, page: 0, bagL: 0, lap: 0, dream: 0, phone: 0,   // the classroom

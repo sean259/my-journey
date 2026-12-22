@@ -1,4 +1,9 @@
 /* Load order = cascade order. Keep responsive.css after the section files it overrides. */
+@import '@fontsource-variable/bricolage-grotesque/index.css';   /* self-hosted fonts */
+@import '@fontsource-variable/figtree/index.css';
+@import '@fontsource-variable/caveat/index.css';
+@import '@fontsource/bungee/400.css';
+@import '@fontsource/vt323/400.css';
 @import './base.css';        /* tokens, reset, buttons, keyframes */
 @import './gate.css';        /* the "power on" intro */
 @import './overlays.css';    /* canvas, letterbox, captions, bubbles, flashes */
@@ -8,3 +13,4 @@
 @import './responsive.css';  /* phones (≤ 760px) */
 @import './phone.css';       /* the Save point phone */
 @import './surfaces.css';    /* chapters printed on 3D props (desktop) */
+@import './quickview.css';   /* the plain one-page version */

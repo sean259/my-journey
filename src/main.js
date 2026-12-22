@@ -25,6 +25,7 @@ import { createLenis, bindScroll } from './story/scroll.js';
 import { createFrameLoop } from './story/frame.js';
 import { initHud } from './ui/hud.js';
 import { initGate, startLoadingCounter, gateNote } from './ui/gate.js';
+import { initQuickView } from './ui/quickview.js';
 import { initPointer } from './ui/pointer.js';
 
 document.documentElement.classList.remove('no-js');
@@ -34,14 +35,16 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
 function start() {
+  const quick = initQuickView();                 // works even if WebGL doesn't
   const lenis = createLenis();
+  quick.setLenis(lenis);
 
   let gfx;
   try {
     gfx = createRenderer($('#gl'));
   } catch {
     document.body.classList.add('no-webgl');
-    gateNote.textContent = "YOUR BROWSER CAN'T RUN THE 3D WORLD (WEBGL IS OFF).";
+    gateNote.textContent = "Your browser can't run the 3D world (WebGL is off). The quick version below has everything.";
     return;
   }
 
@@ -50,7 +53,7 @@ function start() {
   const loading = startLoadingCounter();
   buildWorlds(gfx.renderer, gfx.camera)
     .then(() => loading.done())
-    .catch((e) => { console.error(e); gateNote.textContent = 'THE 3D WORLD FAILED TO LOAD. PLEASE REFRESH.'; });
+    .catch((e) => { console.error(e); gateNote.textContent = 'The 3D world failed to load. Refresh to try again, or read the quick version.'; });
 
   const { tl, rest, cardInAt, capAt } = buildTimeline(cards);
   const { st, scrollToTime } = bindScroll(tl, lenis, rest);

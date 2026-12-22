@@ -35,13 +35,9 @@ function gradientEnv(pmrem, top, mid, bottom, k) {
 }
 
 export async function buildWorlds(renderer, camera) {
-  const [, , , , , poster] = await Promise.all([
-    document.fonts.ready,
-    document.fonts.load('italic 400 80px "Instrument Serif"'),
-    document.fonts.load('900 100px Archivo'),
-    document.fonts.load('600 40px Inter'),
-    document.fonts.load('40px VT323'),
-    safeImage(posterUrl)
+  const [poster] = await Promise.all([
+    safeImage(posterUrl),
+    ...['800 100px "Bricolage Grotesque Variable"', '600 40px "Figtree Variable"', '700 60px "Caveat Variable"', '100px Bungee', '40px VT323'].map((f) => document.fonts.load(f))
   ]);
   // build order matters: every builder draws from the same seeded random sequence
   W.room = buildRoom({ posterImage: poster });

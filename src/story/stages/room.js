@@ -37,9 +37,13 @@ function roomCamera(p, out, camera) {
   out.pos.x += look.x * par; out.pos.y += look.y * par * 0.6;
 }
 
+let drawn = '';
 // the CRT's canvas texture: green phosphor boot log + scanlines
 function drawScreen(now) {
   const room = W.room;
+  // redraw only when something on it changed
+  const key = [S.monitor.toFixed(2), S.screenOff.toFixed(2), Math.floor(S.boot * (BOOT_LINES.length + 0.999)), S.monitor > 0.01 && Math.floor(now / 500) % 2].join();
+  if (key === drawn) return; drawn = key;
   const c = room.screenCanvas, g = c.getContext('2d'), w = c.width, h = c.height;
   const on = S.monitor * (1 - S.screenOff);
   g.fillStyle = '#060a08'; g.fillRect(0, 0, w, h);

@@ -6,9 +6,7 @@
   <title>Journey of Sean — Sean Lorico's Portfolio</title>
   <meta name="description" content="Sean Janssenn C. Lorico — Computer Engineering student at CIT-U, Cebu. Scroll into the machine.">
   <meta name="theme-color" content="#0b0b0f">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;100,900;125,800;125,900&family=JetBrains+Mono:wght@400;500;700&family=VT323&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238a1c2b'/%3E%3Cpath d='M5 11h18l4 6v6H5z' fill='%23f4c542'/%3E%3Cpath d='M8 13h4v4H8zm6 0h4v4h-4z' fill='%238a1c2b'/%3E%3Ccircle cx='10' cy='24' r='3' fill='%23fff'/%3E%3Ccircle cx='22' cy='24' r='3' fill='%23fff'/%3E%3C/svg%3E">
   <script type="module" src="/src/main.js"></script>
 </head>
 <body class="locked">
@@ -17,11 +15,6 @@
      GATE
      ========================================================= -->
 <section class="gate" id="gate">
-  <header class="bar">
-    <span>SYS-001</span>
-    <span>BOOT A / BOOT B</span>
-    <span>© 2026</span>
-  </header>
   <div class="gate-inner">
     <div class="mini-pc" aria-hidden="true">
       <div class="mini-body"><div class="mini-screen"><span class="mini-prompt">&gt;</span><span class="mini-cursor"></span></div></div>
@@ -29,17 +22,19 @@
       <div class="mini-base"></div>
     </div>
     <h1 class="gate-title">
-      <span class="ln"><span>JOURNEY</span></span>
-      <span class="ln"><span>OF SEAN</span></span>
+      <span class="ln"><span>Journey</span></span>
+      <span class="ln"><span>of <em>Sean</em></span></span>
     </h1>
-    <p class="gate-sub">BEST EXPERIENCED WITH SOUND ON</p>
+    <p class="gate-sub">Ride along from home to campus. It's a 3D portfolio you scroll through, best with sound on.</p>
     <div class="gate-actions">
-      <button class="btn-primary" data-enter="sound" disabled>POWER ON WITH SOUND&nbsp;&nbsp;♪</button>
-      <button class="btn-link" data-enter="mute" disabled>POWER ON WITHOUT SOUND</button>
+      <button class="btn-primary" data-enter="sound" disabled>Start with sound</button>
+      <button class="btn-link" data-enter="mute" disabled>Start muted</button>
     </div>
-    <p class="gate-note" id="gate-note">LOADING THE WORLD…</p>
+    <div class="gate-load" aria-hidden="true"><i id="gate-bar"></i></div>
+    <p class="gate-note" id="gate-note" role="status">Loading the world…</p>
+    <button class="btn-quiet" data-quick>In a hurry? Read the quick version</button>
   </div>
-  <footer class="gate-foot">DESIGNED &amp; BUILT BY <b>SEAN LORICO</b></footer>
+  <footer class="gate-foot">Designed and built by <b>Sean Lorico</b></footer>
 </section>
 
 <!-- =========================================================
@@ -51,16 +46,16 @@
 <div class="overlay" aria-hidden="true">
   <div class="lb lb-t"></div><div class="lb lb-b"></div>
   <div class="title-card" id="title-card">
-    <p class="tc-kicker">SEAN LORICO PRESENTS</p>
+    <p class="tc-kicker">Sean Lorico presents</p>
     <h2 class="tc-name">Journey of <em>Sean</em></h2>
     <p class="tc-sub"><em>Ama iter, non finem</em> — love the journey, not the destination.</p>
-    <p class="tc-press">SCROLL TO START WALKING ↓</p>
+    <p class="tc-press">Keep scrolling to head out</p>
   </div>
-  <div class="caption" data-cap="home"><span>CEBU, PHILIPPINES</span><b>Every journey starts at home.</b></div>
-  <div class="caption" data-cap="s1"><span>2015 – 2019 · ELEMENTARY</span><b>St. Scholastica's Academy</b></div>
-  <div class="caption" data-cap="s2"><span>2020 – 2022 · JUNIOR HIGH</span><b>Divino Amore Academy</b></div>
-  <div class="caption" data-cap="s3"><span>2022 – 2023 · SENIOR HIGH</span><b>Asian College of Technology</b></div>
-  <div class="caption" data-cap="s4"><span>2023 – PRESENT · COLLEGE</span><b>Cebu Institute of Technology – University</b></div>
+  <div class="caption" data-cap="home"><span>Cebu, Philippines</span><b>Every journey starts at home.</b></div>
+  <div class="caption" data-cap="s1"><span>2015 – 2019, elementary</span><b>St. Scholastica's Academy</b></div>
+  <div class="caption" data-cap="s2"><span>2020 – 2022, junior high</span><b>Divino Amore Academy</b></div>
+  <div class="caption" data-cap="s3"><span>2022 – 2023, senior high</span><b>Asian College of Technology</b></div>
+  <div class="caption" data-cap="s4"><span>2023 – present, college</span><b>Cebu Institute of Technology – University</b></div>
   <div class="bubble" id="bubble">CIT-U! Let's go.</div>
   <div class="bubble" id="bubble2">Para po! <small>(stop here, please)</small></div>
   <div class="zoom-shade" id="zoom-shade"></div>
@@ -71,17 +66,18 @@
 <!-- =========================================================
      HUD
      ========================================================= -->
-<div class="progress" id="progress-bar"><i></i></div>
-<header class="hud bar" id="hud">
-  <span><span class="sys">SYS-001 · </span><span id="progress">000%</span></span>
-  <span id="chapter">CH.00 — THE ROOM</span>
-  <button class="hud-btn" id="sound-toggle" aria-pressed="false">SOUND ○ OFF</button>
+<header class="hud" id="hud">
+  <p class="hud-chip"><b>Sean Lorico</b><span id="chapter">The room</span><span class="sr" id="progress"></span></p>
+  <div class="hud-actions">
+    <button class="hud-chip" data-quick>Quick view</button>
+    <button class="hud-chip hud-sound" id="sound-toggle" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.5z" fill="currentColor"/><path class="s-on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="s-off" d="m16 9.500 5 5m0-5-5 5"/></svg><span>Sound off</span></button>
+  </div>
 </header>
-<nav class="chapters" id="chapters" aria-label="Chapters"></nav>
-<div class="hud-bottom" id="hud-bottom">
-  <span></span>
-  <span class="hint" id="hint">SCROLL TO ENTER THE MACHINE&nbsp;&nbsp;↓</span>
-</div>
+<nav class="chapters" id="chapters" aria-label="Chapters">
+  <i class="route" aria-hidden="true"><i></i></i>
+  <svg class="route-jeep" id="route-jeep" viewBox="0 0 44 26" aria-hidden="true"><path d="M2 5h27v2h-1v5h9q4 0 4 4v5H2z" fill="#f4c542"/><path d="M1 3h29v3H1z" fill="#c2324a"/><path d="M5 8h5v5H5zm7 0h5v5h-5zm7 0h6v5h-6z" fill="#241a2e"/><path d="M2 16h39v2H2z" fill="#c2324a"/><circle cx="10" cy="21" r="4" fill="#17151c" stroke="#fff" stroke-width="1.5"/><circle cx="33" cy="21" r="4" fill="#17151c" stroke="#fff" stroke-width="1.5"/></svg>
+</nav>
+<p class="hint" id="hint">Scroll to begin<i aria-hidden="true"></i></p>
 
 <!-- =========================================================
      PORTFOLIO CARDS (appear in the hallway)
@@ -89,88 +85,88 @@
 <main class="stage" id="stage">
 
   <article class="win" id="about" data-title="Player profile">
-    <div class="win-bar"><span>PLAYER PROFILE</span><span aria-hidden="true">P1</span></div>
+    <div class="win-bar"><span>Player profile</span><span aria-hidden="true">P1</span></div>
     <div class="win-body about-grid">
       <figure class="portrait r">
         <img src="/src/assets/profile-alt.jpg" alt="Portrait of Sean Lorico">
-        <figcaption>SEAN J. C. LORICO</figcaption>
+        <figcaption>Sean J. C. Lorico</figcaption>
       </figure>
       <div>
-        <p class="label r">▶ STAGE 1 · ABOUT</p>
+        <p class="label r">About me</p>
         <p class="lead r">I'm Sean Janssenn C. Lorico, a Computer Engineering student at Cebu Institute of Technology — University.</p>
         <p class="r">I'm especially drawn to software development, system design, and creating user experiences that actually solve real problems.</p>
         <p class="r">I like taking apart problems the same way I like taking apart old gadgets — piece by piece, until I understand exactly how they work.</p>
         <ul class="facts">
-          <li class="r"><span>BASED IN</span>Cebu, Philippines</li>
-          <li class="r"><span>STUDYING</span>BS Computer Engineering</li>
-          <li class="r"><span>FOCUS</span>Software &amp; system design</li>
-          <li class="r"><span>BUILDING NOW</span>QuestGo</li>
-          <li class="r"><span>STATUS</span><em class="ok">● OPEN TO PROJECTS</em></li>
+          <li class="r"><span>Based in</span>Cebu, Philippines</li>
+          <li class="r"><span>Studying</span>BS Computer Engineering</li>
+          <li class="r"><span>Focus</span>Software &amp; system design</li>
+          <li class="r"><span>Building now</span>QuestGo</li>
+          <li class="r"><span>Status</span><em class="ok">● Open to projects</em></li>
         </ul>
-        <div class="id-foot" aria-hidden="true"><i class="id-bars"></i><span>CIT-U · STUDENT · 2023 — PRESENT</span><b>CpE</b></div>
+        <div class="id-foot" aria-hidden="true"><i class="id-bars"></i><span>CIT-U student, 2023 – present</span><b>CpE</b></div>
       </div>
     </div>
   </article>
 
   <!-- PROJECTS: copy/paste a block to add more. Each needs a unique id starting with "proj-". -->
   <article class="win proj" id="proj-1" data-title="U-ConvertIT">
-    <div class="win-bar"><span>QUEST 01 · U-CONVERTIT</span><span aria-hidden="true">1/3</span></div>
+    <div class="win-bar"><span>Quest 01 · U-ConvertIT</span><span aria-hidden="true">1/3</span></div>
     <div class="win-body proj-grid">
       <div class="preview has-img r" data-n="01"><img src="/src/assets/uconvertit.jpg" alt="Screenshot of U-ConvertIT"></div>
       <p class="nb-note" aria-hidden="true">live & used by students ✓</p>
       <div class="proj-info">
-        <p class="meta r"><em class="badge live">★ COMPLETE · LIVE</em></p>
+        <p class="meta r"><em class="badge live">★ Complete and live</em></p>
         <h3 class="r">U-ConvertIT</h3>
         <p class="r">An AI-powered academic productivity tool built for students. Features a Paraphraser, PDF Converter, Humanizer, Quiz Maker, and OCR, all in one platform. Built to make studying smarter and faster.</p>
-        <ul class="tags r"><li>REACT</li><li>PYTHON</li><li>SUPABASE</li></ul>
-        <a class="open r" href="https://u-convertit-frontend.vercel.app/" target="_blank" rel="noopener">▶ VIEW PROJECT</a>
+        <ul class="tags r"><li>React</li><li>Python</li><li>Supabase</li></ul>
+        <a class="open r" href="https://u-convertit-frontend.vercel.app/" target="_blank" rel="noopener">View project</a>
       </div>
     </div>
   </article>
 
   <article class="win proj" id="proj-2" data-title="QuestGo">
-    <div class="win-bar"><span>QUEST 02 · QUESTGO</span><span aria-hidden="true">2/3</span></div>
+    <div class="win-bar"><span>Quest 02 · QuestGo</span><span aria-hidden="true">2/3</span></div>
     <div class="win-body proj-grid">
       <div class="preview r" data-n="02"><!-- add src/assets/questgo.jpg as an <img> here (and the class "has-img") when you have a screenshot --></div>
       <p class="nb-note" aria-hidden="true">building this now…</p>
       <div class="proj-info">
-        <p class="meta r"><em class="badge wip">◐ IN PROGRESS</em></p>
+        <p class="meta r"><em class="badge wip">◐ In progress</em></p>
         <h3 class="r">QuestGo</h3>
         <p class="r">QuestGo connects CIT-U students who need help with tasks to students willing to complete them for a reward. Students post, browse, and accept "Quests," then coordinate meetups through the platform. Each Quest runs Available → Accepted → In Progress → Completed, and unaccepted Quests expire after 30 minutes.</p>
-        <ul class="tags r"><li>REACT</li><li>SUPABASE</li></ul>
-        <span class="open is-muted r">STILL IN DEVELOPMENT</span>
+        <ul class="tags r"><li>React</li><li>Supabase</li></ul>
+        <span class="open is-muted r">Still in development</span>
       </div>
     </div>
   </article>
 
   <article class="win proj" id="proj-3" data-title="Next build">
-    <div class="win-bar"><span>QUEST 03 · ???</span><span aria-hidden="true">3/3</span></div>
+    <div class="win-bar"><span>Quest 03 · Next build</span><span aria-hidden="true">3/3</span></div>
     <div class="win-body proj-grid">
       <div class="preview is-soon r" data-n="??"></div>
       <p class="nb-note" aria-hidden="true">ideas welcome!</p>
       <div class="proj-info">
-        <p class="meta r"><em class="badge soon">LOCKED</em></p>
+        <p class="meta r"><em class="badge soon">Locked</em></p>
         <h3 class="r">Next build</h3>
         <p class="r">There's always something on the lift. New projects land here as soon as they're road-ready.</p>
-        <ul class="tags r"><li>IN PLANNING</li></ul>
-        <span class="open is-muted r">WATCH THIS SPACE</span>
+        <ul class="tags r"><li>In planning</li></ul>
+        <span class="open is-muted r">Watch this space</span>
       </div>
     </div>
   </article>
 
   <article class="win" id="skills" data-title="Inventory">
-    <div class="win-bar"><span>INVENTORY</span><span aria-hidden="true">8 ITEMS</span></div>
+    <div class="win-bar"><span>Inventory</span><span aria-hidden="true">8 ITEMS</span></div>
     <div class="win-body">
-      <p class="label r">▶ TECH STACK</p>
+      <p class="label r">Tech stack</p>
       <p class="section-note r">The languages, frameworks, and tools I build with.</p>
-      <h4 class="stack-h r">LANGUAGES</h4>
+      <h4 class="stack-h r">Languages</h4>
       <ul class="stack-grid">
         <li class="r"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/c/c-original.svg" alt="">C</li>
         <li class="r"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt="">C#</li>
         <li class="r"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="">Java</li>
         <li class="r"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python</li>
       </ul>
-      <h4 class="stack-h r">FRAMEWORKS &amp; TOOLS</h4>
+      <h4 class="stack-h r">Frameworks and tools</h4>
       <ul class="stack-grid">
         <li class="r"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">React</li>
         <li class="r"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="">Tailwind CSS</li>
@@ -181,9 +177,9 @@
   </article>
 
   <article class="win" id="hobbies" data-title="Side quests">
-    <div class="win-bar"><span>SIDE QUESTS</span><span aria-hidden="true">6</span></div>
+    <div class="win-bar"><span>Side quests</span><span aria-hidden="true">6</span></div>
     <div class="win-body">
-      <p class="label r">▶ OFF THE CLOCK</p>
+      <p class="label r">Off the clock</p>
       <p class="section-note r">Engine off, still running. These are the things I lose hours to.</p>
       <ul class="hobby-grid">
         <li class="r"><span class="h-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11a4.5 4.5 0 0 1 4.4 3.6l.8 4.2A3 3 0 0 1 19.8 18c-1 0-1.9-.5-2.4-1.4L16.6 15H7.4l-.8 1.6A2.7 2.7 0 0 1 4.2 18a3 3 0 0 1-2.9-3.2l.8-4.2A4.5 4.5 0 0 1 6.5 7Z"/><path d="M7 10v3M5.5 11.5h3M15.6 10.6h.01M18 12.6h.01M16.8 14h.01"/></svg></span><b>GAMING</b><span>Late-night runs and one-more-match discipline problems.</span></li>
@@ -197,7 +193,7 @@
   </article>
 
   <article class="win phone-card" id="contact" data-title="Save point">
-    <div class="win-bar"><span>SAVE POINT</span><span aria-hidden="true">♥♥♥</span></div>
+    <div class="win-bar"><span>Save point</span><span aria-hidden="true">♥♥♥</span></div>
     <div class="win-body">
       <div class="phone home">
         <div class="ph-status"><span>9:41</span><span class="ph-notch"></span><span>5G ▮▮▮</span></div>
@@ -223,14 +219,19 @@
      OUTRO
      ========================================================= -->
 <div class="outro" id="outro">
-  <p class="outro-kicker">SYSTEM HALTED. THANKS FOR STOPPING BY.</p>
+  <p class="outro-kicker">Thanks for riding along.</p>
   <p class="outro-title">See you <em>next boot.</em></p>
-  <a class="btn-link" href="mailto:seanlorico9@gmail.com">SAY HELLO</a>
-  <button class="btn-primary" id="rewind">REWIND&nbsp;&nbsp;↺</button>
+  <div class="outro-actions">
+    <a class="btn-primary" href="mailto:seanlorico9@gmail.com">Say hello</a>
+    <button class="btn-link" id="rewind">Ride again</button>
+  </div>
 </div>
 
 <div class="track" id="track"></div>
 <div class="cursor" id="cursor" aria-hidden="true"><i class="c-ring"></i><i class="c-dot"></i></div>
+
+<!-- everything on one plain page (filled from the chapter cards by src/ui/quickview.js) -->
+<dialog class="quick" id="quick" aria-labelledby="quick-title" data-lenis-prevent></dialog>
 
 <noscript><p class="noscript">This portfolio needs JavaScript to run.</p></noscript>
 

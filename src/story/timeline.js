@@ -49,7 +49,7 @@ export function buildTimeline(cards) {
   };
 
   // ROOM — wake up, boot, dive into the screen
-  tl.to('#hint', { autoAlpha: 0, duration: 1.5 }, 0)
+  tl.fromTo('#hint', { opacity: 1 }, { opacity: 0, duration: 1.5, immediateRender: false }, 0)
     .to(S, { room: 0.15, duration: 6, ease: 'sine.inOut' }, 0)
     .addLabel('lamp', 2)
     .to(S, { lamp: 1, duration: 0.8 }, 'lamp')
@@ -65,11 +65,12 @@ export function buildTimeline(cards) {
   // STREET — title, then the commute (cinema bars in)
   tl.fromTo('.lb', { scaleY: 0 }, { scaleY: 1, duration: 2, ease: 'power3.out', immediateRender: false }, 'street');
   tl.fromTo('#title-card', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power3.out', immediateRender: false }, 'street+=0.6')
-    .fromTo('.tc-name', { letterSpacing: '0.12em', filter: 'blur(16px)', opacity: 0 }, { letterSpacing: '-0.01em', filter: 'blur(0px)', opacity: 1, duration: 2.2, ease: 'power3.out', immediateRender: false }, 'street+=0.6')
+    .fromTo('.tc-name', { letterSpacing: '0.04em', filter: 'blur(16px)', opacity: 0 }, { letterSpacing: '-0.045em', filter: 'blur(0px)', opacity: 1, duration: 2.2, ease: 'power3.out', immediateRender: false }, 'street+=0.6')
     .to({}, { duration: 2.5 })
     .addLabel('exit')
     .to('#title-card', { autoAlpha: 0, y: -40, filter: 'blur(8px)', duration: 1.2 }, 'exit')
-    .to(S, { exit: 1, duration: 9, ease: 'none' }, 'exit+=0.4')
+    .to(S, { intro: 1, duration: 3.6, ease: 'none' }, 'exit-=0.3')
+    .to(S, { exit: 1, duration: 9, ease: 'none' }, 'exit+=2.2')
     .addLabel('jeepIn')
     .to(S, { jeepIn: 1, duration: 6, ease: 'none' }, 'jeepIn')
     .addLabel('board')
@@ -83,10 +84,10 @@ export function buildTimeline(cards) {
     .addLabel('walk2')
     .to(S, { walk2: 1, duration: 9, ease: 'none' }, 'walk2');
   const capAt = (x) => tl.labels.ride + rideInv((x - 4 - JX1) / (JX2 - JX1)) * RIDE;   // when the jeepney passes x
-  const captions = [['home', tl.labels.exit + 1.2, 7], ['s1', capAt(30), 7], ['s2', capAt(78), 7], ['s3', capAt(126), 7], ['s4', capAt(174), 7]];
+  const captions = [['home', tl.labels.exit + 3, 7], ['s1', capAt(30), 7], ['s2', capAt(78), 7], ['s3', capAt(126), 7], ['s4', capAt(174), 7]];
   for (const [key, a, span] of captions) {
     const el = `.caption[data-cap="${key}"]`;
-    tl.fromTo(el, { autoAlpha: 0, x: -30, clipPath: 'inset(0 100% 0 0)' }, { autoAlpha: 1, x: 0, clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power3.out', immediateRender: false }, a)
+    tl.fromTo(el, { autoAlpha: 0, x: -30, clipPath: 'inset(-20% 100% -20% -2%)' }, { autoAlpha: 1, x: 0, clipPath: 'inset(-20% -2% -20% -2%)', duration: 1.2, ease: 'power3.out', immediateRender: false }, a)
       .to(el, { autoAlpha: 0, x: 20, duration: 0.9, ease: 'power2.in' }, a + span);
   }
 
@@ -136,7 +137,7 @@ export function buildTimeline(cards) {
     }
     const inAt = dive ? actAt + act - 0.4 + ZIN * 0.62 : tl.labels[label] + 0.7;
     tl.fromTo(card, IN[beat.kind], { ...SHOWN, duration: beat.kind === 'page' ? 1.3 : 1.7, ease: 'power3.out', immediateRender: false }, inAt)
-      .fromTo($$('.r', card), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.07, ease: 'power2.out', immediateRender: false }, inAt + 0.45)
+      .fromTo($$('.r', card).length ? $$('.r', card) : card.querySelectorAll('.ph-widget, .apps li, .ph-dock'), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.07, ease: 'power2.out', immediateRender: false }, inAt + 0.45)
       .fromTo(card, { '--p': 0 }, { '--p': 1, duration: i === cards.length - 1 ? HOLD + 2 : HOLD, ease: 'none', immediateRender: false });
     cardInAt.push(inAt);
     rest.push({ start: tl.labels[label], rest: inAt + 1.8 });   // the card is fully open at `rest`
@@ -157,7 +158,7 @@ export function buildTimeline(cards) {
     .addLabel('lampOff', 'off+=8.5')
     .to(S, { lamp: 0, duration: 0.4 }, 'lampOff')
     .fromTo('#outro', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 2, ease: 'power3.out', immediateRender: false }, 'lampOff+=0.8')
-    .fromTo('.outro-title', { letterSpacing: '0.15em', filter: 'blur(10px)' }, { letterSpacing: '0em', filter: 'blur(0px)', duration: 2, ease: 'power3.out', immediateRender: false }, 'lampOff+=0.8')
+    .fromTo('.outro-title', { letterSpacing: '0.04em', filter: 'blur(10px)' }, { letterSpacing: '-0.045em', filter: 'blur(0px)', duration: 2, ease: 'power3.out', immediateRender: false }, 'lampOff+=0.8')
     .to({}, { duration: 3 });
 
   return { tl, rest, cardInAt, capAt };

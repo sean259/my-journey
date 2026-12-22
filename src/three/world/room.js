@@ -98,9 +98,9 @@ export function buildRoom(opts) {
   const posterTex = canvasTex(512, 720, (g, w, h) => {
     g.fillStyle = '#1c0709'; g.fillRect(0, 0, w, h);
     if (opts.posterImage) g.drawImage(opts.posterImage, 24, 24, w - 48, w - 48);
-    g.fillStyle = '#f1ece0'; g.font = '900 88px Archivo'; g.fillText('AMA', 30, h - 150);
+    g.fillStyle = '#f1ece0'; g.font = '800 88px "Bricolage Grotesque Variable"'; g.fillText('AMA', 30, h - 150);
     g.fillStyle = '#e30613'; g.fillText('ITER.', 30, h - 60);
-    g.fillStyle = '#bdb6a8'; g.font = '600 26px Inter'; g.fillText('NON FINEM.', 34, h - 22);
+    g.fillStyle = '#bdb6a8'; g.font = '600 26px "Figtree Variable"'; g.fillText('NON FINEM.', 34, h - 22);
   });
   mesh(scene, new T.PlaneGeometry(0.5, 0.7), mat('#fff', 0.8, 0, { map: posterTex }), 1.15, 1.75, -1.24, { cast: false });
   const clock = new T.Group(); clock.position.set(0.75, 2.3, -1.23); scene.add(clock);

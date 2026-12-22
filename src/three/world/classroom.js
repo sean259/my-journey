@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { MAROON, GOLD, rnd, mat, mesh, box, canvasTex, roundedBox, glowTexture, materials, seatedPerson } from './helpers.js';
+import { MAROON, GOLD, rnd, mat, mesh, box, canvasTex, roundedBox, glowTexture, materials, seatedPerson, mergeStatic } from './helpers.js';
 
 /* ==========================================================
    THE CLASSROOM — where the portfolio chapters happen.
@@ -44,12 +44,12 @@ export function buildClassroom() {
   // whiteboard on the front wall
   const board = canvasTex(1600, 640, (g, w, h) => {
     g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1d3f8f'; g.font = '700 74px Inter'; g.fillText('CpE 301 — Systems Design', 70, 120);
-    g.fillStyle = MAROON; g.font = 'italic 400 64px "Instrument Serif"'; g.fillText('"Ama iter, non finem."', 70, 210);
+    g.fillStyle = '#1d3f8f'; g.font = '700 74px "Figtree Variable"'; g.fillText('CpE 301 — Systems Design', 70, 120);
+    g.fillStyle = MAROON; g.font = '700 72px "Caveat Variable"'; g.fillText('"Ama iter, non finem."', 70, 210);
     g.strokeStyle = '#1d3f8f'; g.lineWidth = 6;
-    for (const [x, y, t] of [[80, 330, 'Input'], [520, 330, 'Process'], [980, 330, 'Output']]) { g.strokeRect(x, y - 60, 320, 110); g.fillStyle = '#1d3f8f'; g.font = '600 54px Inter'; g.fillText(t, x + 40, y + 12); }
+    for (const [x, y, t] of [[80, 330, 'Input'], [520, 330, 'Process'], [980, 330, 'Output']]) { g.strokeRect(x, y - 60, 320, 110); g.fillStyle = '#1d3f8f'; g.font = '600 54px "Figtree Variable"'; g.fillText(t, x + 40, y + 12); }
     g.beginPath(); g.moveTo(400, 325); g.lineTo(510, 325); g.moveTo(840, 325); g.lineTo(970, 325); g.stroke();
-    g.fillStyle = '#2f7d3f'; g.font = '500 44px Inter'; g.fillText('Due Friday: Portfolio ✓', 80, 520);
+    g.fillStyle = '#2f7d3f'; g.font = '500 44px "Figtree Variable"'; g.fillText('Due Friday: Portfolio ✓', 80, 520);
   });
   box(scene, 0.06, 1.5, 4.2, m.frame, 5.94, 1.75, 0);
   mesh(scene, new T.PlaneGeometry(4.0, 1.38), mat('#fff', 0.25, 0, { map: board }), 5.9, 1.75, 0, { r: [0, -Math.PI / 2, 0], cast: false });
@@ -151,5 +151,11 @@ export function buildClassroom() {
     box(scene, 1.4, 0.04, 0.3, new T.MeshBasicMaterial({ color: '#fffbea', toneMapped: false }), x, 3.37, z, { cast: false });   // lamp panels (glow only; 4 point lights here cost every pixel)
   }
 
-  return { scene, nb, leftHinge, pageHinge, turnPage, paperR, pageTexs, bag, flap, items, doorHinge, laptop, lid, SEAT: [-0.35, 0.5], DOOR: [-5.6, 3.6] };
+  // dust drifting in the window light
+  const dp = new Float32Array(140 * 3); for (let i = 0; i < 140; i++) { dp[i * 3] = -5 + rnd() * 10; dp[i * 3 + 1] = 0.3 + rnd() * 2.6; dp[i * 3 + 2] = -4.6 + rnd() * 5.5; }
+  const dustGeo = new T.BufferGeometry(); dustGeo.setAttribute('position', new T.BufferAttribute(dp, 3));
+  const dust = new T.Points(dustGeo, new T.PointsMaterial({ map: glowTexture('rgba(255,250,230,1)', 'rgba(255,250,230,0)'), size: 0.035, transparent: true, opacity: 0.7, depthWrite: false })); scene.add(dust);
+  mergeStatic(scene, [nb, bag, laptop, doorHinge]);
+
+  return { scene, dust, nb, leftHinge, pageHinge, turnPage, paperR, pageTexs, bag, flap, items, doorHinge, laptop, lid, SEAT: [-0.35, 0.5], DOOR: [-5.6, 3.6] };
 }

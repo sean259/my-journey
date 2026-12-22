@@ -70,7 +70,8 @@ function roundedBox(w, h, d, r) {
 function create() {
   const M = {
     skin: mat('#d9a07a', 0.55), shirt: mat('#dde1e6', 0.85), shirtShade: mat('#cdd2d8', 0.9),   // CIT-U uniform: pale grey polo
-    pants: mat('#303236', 0.78),   // charcoal slacks shoe: mat('#141416', 0.32, 0.1), sole: mat('#3a3a3d', 0.85),
+    pants: mat('#303236', 0.78),   // charcoal slacks
+    shoe: mat('#141416', 0.32, 0.1), sole: mat('#3a3a3d', 0.85),
     hair: mat('#3d2313', 0.92), lens: mat('#ff8a1e', 0.1, 0.55, { emissive: new T.Color('#ff5a00'), emissiveIntensity: 0.22 }),
     frame: mat('#1b1b1d', 0.3, 0.6), lany: mat('#8a1c2b', 0.7), card: mat('#ffffff', 0.5), gold: mat('#f4c542', 0.4, 0.3),
     bag: mat('#2f5d9e', 0.62), bagDark: mat('#1f416f', 0.7),
@@ -138,11 +139,11 @@ function create() {
   add(id, new T.PlaneGeometry(0.062, 0.085), new T.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 248; c.height = 340; const g = c.getContext('2d'); ((g, w, h) => {
     g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#8a1c2b'; g.fillRect(0, 0, w, 74); g.fillStyle = '#f4c542'; g.fillRect(0, 74, w, 8);
-    g.fillStyle = '#ffe08a'; g.font = '900 34px Archivo, Arial'; g.textAlign = 'center'; g.fillText('CIT-U', w / 2, 50);
+    g.fillStyle = '#ffe08a'; g.font = '800 34px "Bricolage Grotesque Variable"'; g.textAlign = 'center'; g.fillText('CIT-U', w / 2, 50);
     g.fillStyle = '#d9a07a'; g.fillRect(64, 104, 120, 132); g.fillStyle = '#3d2313'; g.fillRect(64, 104, 120, 40);
     g.fillStyle = '#ff8a1e'; g.fillRect(84, 156, 80, 18);
-    g.fillStyle = '#17151c'; g.font = '700 24px Inter, Arial'; g.fillText('SEAN LORICO', w / 2, 272);
-    g.fillStyle = '#6b6478'; g.font = '500 18px Inter, Arial'; g.fillText('BS COMPUTER ENG.', w / 2, 300);
+    g.fillStyle = '#17151c'; g.font = '700 24px "Figtree Variable"'; g.fillText('SEAN LORICO', w / 2, 272);
+    g.fillStyle = '#6b6478'; g.font = '500 18px "Figtree Variable"'; g.fillText('BS COMPUTER ENG.', w / 2, 300);
     g.fillStyle = '#17151c'; for (let i = 0; i < 26; i++) g.fillRect(40 + i * 6.5, 314, (i % 3) + 1.5, 18);
   })(g, 248, 340); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.center.set(0.5, 0.5); t.rotation = Math.PI; return t; })() }), 0.0035, 0, 0, { r: [0, Math.PI / 2, 0] });
   // backpack (springy)
@@ -190,10 +191,10 @@ function create() {
   add(phone, new T.PlaneGeometry(0.066, 0.138), new T.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 264; c.height = 552; const g = c.getContext('2d'); ((g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2d3368'); gr.addColorStop(0.55, '#8a1c2b'); gr.addColorStop(1, '#f4c542');
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '300 92px Inter, Arial'; g.fillText('9:41', w / 2, 150);
-    g.font = '500 22px Inter, Arial'; g.fillText('Tuesday · Cebu', w / 2, 186);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '300 92px "Figtree Variable"'; g.fillText('9:41', w / 2, 150);
+    g.font = '500 22px "Figtree Variable"'; g.fillText('Tuesday · Cebu', w / 2, 186);
     const apps = [['#17151c', 'GH'], ['#1877f2', 'f'], ['#ffffff', 'M']];
-    apps.forEach(([c, t], i) => { const x = 46 + i * 66; g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, 420, 50, 50, 12) : g.rect(x, 420, 50, 50); g.fill(); g.fillStyle = c === '#ffffff' ? '#ea4335' : '#fff'; g.font = '700 22px Inter, Arial'; g.fillText(t, x + 25, 453); });
+    apps.forEach(([c, t], i) => { const x = 46 + i * 66; g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, 420, 50, 50, 12) : g.rect(x, 420, 50, 50); g.fill(); g.fillStyle = c === '#ffffff' ? '#ea4335' : '#fff'; g.font = '700 22px "Figtree Variable"'; g.fillText(t, x + 25, 453); });
     g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(w / 2 - 50, h - 22, 100, 6);
   })(g, 264, 552); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.center.set(0.5, 0.5); t.rotation = Math.PI; return t; })(), toneMapped: false }), 0.0065, 0, 0, { r: [0, Math.PI / 2, 0] });
   phone.scale.setScalar(0.0001);

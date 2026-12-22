@@ -8,6 +8,7 @@ import { clamp, smooth } from '../utils.js';
 import { LITE, isMobile } from '../config.js';
 import { Sound } from '../audio/sound.js';
 import { S, W } from './state.js';
+import { wind } from '../three/world/helpers.js';
 import { mapCards } from './surfaces.js';
 import { updateRoom } from './stages/room.js';
 import { updateStreet } from './stages/street.js';
@@ -32,6 +33,7 @@ export function createFrameLoop({ renderer, camera, post, view, adapt, tl, st, c
     if (!W.ready) return;
     const now = performance.now(), t = now / 1000;
     adapt(now);
+    wind.value = t;
     const stage = stageAt(tl.time());
     out.up.set(0, 1, 0);
     Sound.rain(stage === 'room' || stage === 'end');
@@ -77,7 +79,7 @@ export function createFrameLoop({ renderer, camera, post, view, adapt, tl, st, c
     let warp = 0, bloom = 0.5, exposure = 1.0;
     if (stage === 'room') { warp = smooth(clamp((S.room - 0.82) / 0.18)) * 0.9; bloom = 0.85; exposure = 1.15; }
     else if (stage === 'end') { warp = smooth(clamp((S.pull > 0 ? 0.18 - S.pull : 0) / 0.18)) * 0.9; bloom = 0.85; exposure = 1.15; }
-    else if (stage === 'street') { warp = smooth(clamp((S.enter - 0.55) / 0.45)) * 0.8; bloom = 0.4 + 0.6 * S.enter; exposure = 0.9; }
+    else if (stage === 'street') { warp = smooth(clamp((S.enter - 0.55) / 0.45)) * 0.8; bloom = 0.4 + 0.6 * S.enter; exposure = 0.88; }
     else { const zw = smooth(clamp((S.zoom - 0.55) / 0.45)); warp = zw * (1 - zw) * 2.4; bloom = 0.35 - 0.2 * zw; exposure = 0.86; }
     if (LITE) { renderer.toneMappingExposure = exposure; renderer.setRenderTarget(null); renderer.render(scene, camera); }
     else post.render(scene, camera, { time: t, warp, bloom, exposure });

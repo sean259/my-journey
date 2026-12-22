@@ -1,19 +1,24 @@
 /* ==========================================================
    GATE
    ========================================================== */
-.gate { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; }
-.gate-inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: clamp(18px, 3.2vh, 34px); padding: 0 16px; }
-.gate-title {
-  font-family: var(--display); font-weight: 900; font-stretch: 125%; font-variation-settings: 'wdth' 125;
-  font-size: clamp(48px, 10.5vw, 176px); line-height: .86; letter-spacing: -.01em; color: var(--ink);
-}
-.ln { display: block; overflow: hidden; padding-bottom: .02em; }
+.gate { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow: hidden; background: radial-gradient(90% 60% at 50% 112%, #f2a07e 0%, #a5405a 32%, rgba(74,34,84,.75) 58%, transparent 82%), linear-gradient(#0d0b1a, #1c1536); }
+/* the road at the bottom of the dawn */
+.gate::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(#120d1c, #120d1c) , #120d1c; }
+.gate::before { content: ''; position: absolute; z-index: 1; left: -120px; right: 0; bottom: 31px; height: 3px; background: repeating-linear-gradient(90deg, var(--gold) 0 60px, transparent 60px 120px); opacity: .7; animation: road 2.2s linear infinite; }
+@keyframes road { to { transform: translateX(120px); } }
+.gate-inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: clamp(12px, 2.2vh, 24px); padding: 16px 16px 72px; }
+.gate-title { font-family: var(--display); font-weight: 800; font-size: clamp(60px, 11.5vw, 190px); line-height: .88; letter-spacing: -.045em; color: #fff7ea; }
+.gate-title em { color: var(--gold); }
+.ln { display: block; overflow: hidden; padding: 0 .06em .16em; margin-bottom: -.16em; }
 .ln > span { display: block; }
-.gate-sub, .gate-note { font-size: clamp(12px, 1.1vw, 16px); letter-spacing: .2em; color: #a9a8a1; }
-.gate-actions { display: flex; gap: clamp(20px, 3vw, 48px); align-items: center; justify-content: center; flex-wrap: wrap; }
-.gate-foot { position: absolute; right: var(--pad); bottom: 20px; font-size: 13px; letter-spacing: .2em; color: var(--mute); }
-.gate-foot b { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--accent); }
-.mini-pc { width: 128px; animation: float 4.5s ease-in-out infinite; filter: drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
+.gate-sub { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; max-width: 34em; color: #f0e4dc; text-wrap: balance; }
+.gate-note { font-size: 15px; color: #e5d3cc; font-variant-numeric: tabular-nums; }
+.gate-load { width: 220px; height: 4px; border-radius: 9px; background: rgba(255,255,255,.18); overflow: hidden; }
+.gate-load i { display: block; height: 100%; border-radius: inherit; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
+.gate-actions { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.gate-foot { position: absolute; z-index: 1; right: var(--pad); bottom: 0; line-height: 64px; font-size: 14px; color: #cbbfc6; background: #120d1c; padding-left: 20px; }
+.gate-foot b { color: var(--ink); font-weight: 600; }
+.mini-pc { width: clamp(84px, 13vh, 128px); animation: float 4.5s ease-in-out infinite; filter: drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
 .mini-body { height: 100px; padding: 10px 10px 20px; border-radius: 12px; background: linear-gradient(145deg, #e6dec8, #b6ad94); }
 .mini-screen {
   height: 100%; border-radius: 6px; padding: 8px; gap: 4px; display: flex; align-items: flex-end;

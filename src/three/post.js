@@ -48,8 +48,9 @@ const COMPOSITE = `
     col = aces(col * exposure);
     // grade: soft cinematic contrast, lifted cool blacks, warm highlights
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
-    col = mix(vec3(l), col, 0.94);
-    col = col + vec3(0.016, 0.014, 0.026) * (1.0 - l);
+    float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
+    col = max(vec3(0.0), mix(vec3(l), col, 1.2 - 0.14 * sat));         // vibrance: lifts dull colours more than vivid ones
+    col = col + vec3(0.007, 0.006, 0.014) * (1.0 - l);
     col *= mix(vec3(0.985, 0.995, 1.02), vec3(1.035, 1.0, 0.95), smoothstep(0.25, 0.9, l));
     vec2 vc = c * vec2(res.x / res.y, 1.0);
     col *= 1.0 - vignette * smoothstep(0.35, 1.05, length(vc) * 1.15);
@@ -76,7 +77,7 @@ function create(renderer) {
   const blur = shader(BLUR, { tDiffuse: { value: null }, dir: { value: new T.Vector2() } });
   const comp = shader(COMPOSITE, {
     tScene: { value: main.texture }, tBloom: { value: a.texture }, res: { value: new T.Vector2() },
-    time: { value: 0 }, bloom: { value: 0.55 }, warp: { value: 0 }, exposure: { value: 1.0 }, grain: { value: 0.035 }, vignette: { value: 0.42 }
+    time: { value: 0 }, bloom: { value: 0.55 }, warp: { value: 0 }, exposure: { value: 1.0 }, grain: { value: 0.022 }, vignette: { value: 0.32 }
   });
   const size = new T.Vector2();
   let bw = 1, bh = 1;

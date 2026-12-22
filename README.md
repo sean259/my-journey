@@ -2,7 +2,7 @@
 
 Sean Lorico's portfolio: a scroll-driven 3D story. A CRT in a dark room boots up, the camera dives into the screen, and Sean commutes by jeepney from home to CIT-U. Each portfolio chapter appears on something he holds: his ID, a notebook, a laptop, the classroom window and his phone.
 
-Built with [Three.js](https://threejs.org) (3D), [GSAP](https://gsap.com) + ScrollTrigger (scroll timeline), [Lenis](https://lenis.darkroom.engineering) (smooth scroll) and Web Audio (all sounds are synthesized), bundled with [Vite](https://vite.dev).
+Built with [Three.js](https://threejs.org) (3D), [GSAP](https://gsap.com) + ScrollTrigger (scroll timeline), [Lenis](https://lenis.darkroom.engineering) (smooth scroll) and Web Audio (all sounds are synthesized), self-hosted fonts from [Fontsource](https://fontsource.org), bundled with [Vite](https://vite.dev).
 
 ## Run it
 
@@ -19,6 +19,8 @@ npm run lint     # check the code for mistakes
 Opening `index.html` directly from disk no longer works. Use `npm run dev`.
 
 Add `?lite` to the URL to skip the film-grain post-processing on slow devices.
+
+The **Quick view** button (also on the intro screen) opens every chapter on one plain page. It copies its text from the cards in `index.html`, so there is nothing extra to edit. The ← and → keys hop between chapters.
 
 ## Where to edit things
 
@@ -62,7 +64,7 @@ src/
     world/*.js          room, street, corridor, classroom (+ shared helpers)
     sean.js             the jointed 3D character and gait
     post.js             bloom, colour grade, grain, lens warp
-  ui/                   intro gate, HUD, custom cursor
+  ui/                   intro gate, HUD + route-map nav, quick view, custom cursor
   styles/               CSS, one file per section (see index.css for order)
 ```
 
