@@ -2,6 +2,8 @@
    SOUND — synthesized with Web Audio, no audio files
    ========================================================== */
 
+const VOLUME = 2.8;   // overall loudness; a limiter keeps loud moments from distorting
+
 export const Sound = (() => {
   let ctx = null, engOsc, engGain, engLevel = -1, engRate = -1, master, humGain, rainGain, noiseBuf, on = false, humWanted = false, rainWanted = true, lastStep = 0;
   function init() {
@@ -9,7 +11,10 @@ export const Sound = (() => {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0;
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -10; limiter.knee.value = 6; limiter.ratio.value = 16; limiter.attack.value = 0.002; limiter.release.value = 0.15;
+    master.connect(limiter).connect(ctx.destination);
     const len = ctx.sampleRate * 2;
     noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
@@ -30,7 +35,7 @@ export const Sound = (() => {
   }
   function setEnabled(v) {
     on = v;
-    if (v) { init(); if (!ctx) { on = false; return; } ctx.resume(); master.gain.setTargetAtTime(0.9, ctx.currentTime, 0.3); }
+    if (v) { init(); if (!ctx) { on = false; return; } ctx.resume(); master.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.3); }
     else if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
   }
   function tone(freq, dur = 0.08, type = 'square', vol = 0.05, slideTo) {

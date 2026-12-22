@@ -20,12 +20,15 @@ import { surfOn } from './surfaces.js';
 const BEATS = {
   about: { set: { idL: 1 }, kind: 'id', focus: 0 },
   'proj-1': { set: { idL: 0, nbk: 1 }, kind: 'page0', act: 3.2, focus: 1 },
-  'proj-2': { set: { page: 1 }, kind: 'page', act: 1.8 },
-  'proj-3': { set: { page: 2 }, kind: 'page', act: 1.8 },
   skills: { seq: [[{ nbk: 0, bagL: 1 }, 0, 1.6], [{ lap: 1 }, 1.2, 2.8]], kind: 'bag', act: 4.2, focus: 2 },
   hobbies: { set: { bagL: 0, dream: 1 }, kind: 'dream', act: 3, focus: 3 },
   contact: { set: { dream: 0, phone: 1 }, kind: 'phone', act: 3, focus: 4 }
 };
+
+// every project after the first turns one more notebook page
+const beatOf = (card) => BEATS[card.id] || (card.classList.contains('proj')
+  ? { set: { page: $$('.stage .proj').indexOf(card) }, kind: 'page', act: 1.8 }
+  : { set: {}, kind: 'dream' });
 
 const mob = () => isMobile();
 const sv = (a, b) => () => (surfOn() ? a : typeof b === 'function' ? b() : b);   // value on a 3D surface vs. floating card
@@ -108,7 +111,7 @@ export function buildTimeline(cards) {
   let current = null;
   const rest = [], cardInAt = [];
   cards.forEach((card, i) => {
-    const beat = BEATS[card.id] || { set: {}, kind: 'dream' };
+    const beat = beatOf(card);
     const label = `card${i}`, act = beat.act || 2.4;
     if (card.id === 'proj-1') {
       // leave the ID, walk down the corridor into CpE 301, sit down

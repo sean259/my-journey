@@ -38,7 +38,7 @@ The **Quick view** button (also on the intro screen) opens every chapter on one 
 
 ### Adding a project
 
-Copy one of the `<article class="win proj" id="proj-N">` blocks in `index.html` and give it a new `id`. To place it in the notebook, add its id to `SURF_OF` in `src/story/surfaces.js` and to `BEATS` in `src/story/timeline.js` (copy the `proj-2` entry).
+Copy one of the `<article class="win proj" id="proj-N">` blocks in `index.html` and give it the next `id`. It gets its own notebook page, nav stop and Quick view entry automatically. Keep `proj-1` first: it is the one that opens the notebook.
 
 ## Project structure
 

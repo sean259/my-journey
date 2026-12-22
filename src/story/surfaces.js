@@ -11,7 +11,7 @@ import { W } from './state.js';
 
 // surface size in CSS px (w) and aspect ratio (a) of each prop
 const SURF = { id: { w: 600, a: 0.729 }, book: { w: 1180, a: 1.306 }, laptop: { w: 1100, a: 1.474 }, window: { w: 1150, a: 1.654 }, phone: { w: 330, a: 0.478 } };
-const SURF_OF = { about: 'id', 'proj-1': 'book', 'proj-2': 'book', 'proj-3': 'book', skills: 'laptop', hobbies: 'window', contact: 'phone' };
+const SURF_OF = { about: 'id', skills: 'laptop', hobbies: 'window', contact: 'phone' };
 export const surfOn = () => !isMobile();
 
 // chapter rails (number, serif title with the last word in italics, progress line) + surface wrappers
@@ -26,7 +26,7 @@ export function setupCards() {
     bar.innerHTML = '<div><span class="rail-k">Chapter ' + n + '</span><h2 class="rail-t">' + (words.length ? words.join(' ') + ' ' : '') + '<em>' + last + '</em></h2></div>' +
       '<span class="rail-n" aria-hidden="true">' + n + '</span><span class="rail-track" aria-hidden="true"><i></i></span>';
 
-    c.dataset.surf = SURF_OF[c.id] || 'window';
+    c.dataset.surf = c.classList.contains('proj') ? 'book' : SURF_OF[c.id] || 'window';
     const w = document.createElement('div'); w.className = 'surf';
     c.before(w); w.appendChild(c); c._surf = w;
   });
